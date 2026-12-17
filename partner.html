@@ -47,11 +47,13 @@
 </header>
 
 <main>
-<section class="band hero svc-hero">
+<section class="band svc-hero">
   <div class="wrap">
-    <div>
+    <div class="svc-banner">
+    <img class="svc-bg" data-photo="partner" src="img/partner.jpg" alt="" width="960" height="640">
+    <div class="svc-body">
       <p class="crumb">Partners / <span id="p-crumb"></span></p>
-      <span class="tag" id="p-tag"></span>
+      <span class="svc-chip"><img id="p-logo" src="img/logo-aws.svg" alt="" height="18"><span id="p-tag"></span></span>
       <h1 id="p-title"></h1>
       <p class="lead" id="p-intro"></p>
       <div class="acts">
@@ -59,7 +61,7 @@
         <a class="btn" href="#offers">See offerings</a>
       </div>
     </div>
-    <figure class="hero-photo"><img src="img/partner.jpg" alt="" width="960" height="640"><span class="badge name" id="p-mark"></span></figure>
+    </div>
   </div>
 </section>
 
@@ -96,12 +98,7 @@
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr"></span> PandaCorp.</span>
-    <ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#careers">Careers</a></li><li><a href="index.html#contact">Contact</a></li></ul>
-  </div>
-</footer>
+<footer></footer>
 
 <script src="services.js"></script>
 <script>
@@ -118,8 +115,7 @@
     $('p-tag').textContent = `${p.name} partner`;
     $('p-title').textContent = p.title;
     $('p-intro').textContent = p.intro;
-    $('p-mark').textContent = p.name;
-    $('p-mark').style.borderColor = p.color;
+    $('p-logo').src = `img/logo-${p.id}.svg`;
     $('p-offers-h').textContent = `What we deliver on ${p.name}`;
     $('p-offers').innerHTML = p.items.map(([n, id, d]) => `<article class="card"><h3>${esc(n)}</h3><p>${esc(d)}</p>
       <p style="margin-top:16px"><a class="more" href="service.html#${id}">${esc(SERVICES.find(s => s.id === id).name)}</a></p></article>`).join('');

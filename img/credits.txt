@@ -16,3 +16,20 @@ life.jpg  CC0  "Business Women" by Direct Media  https://stocksnap.io/photo/busi
 partner.jpg  CC0  "Charts Graphs" by Raymond Sam  https://stocksnap.io/photo/charts-graphs-OOOQUFW69J
 
 Partner logos (Wikimedia Commons): logo-aws.svg Apache-2.0 (Amazon); logo-google.svg, logo-azure.svg, logo-ibm.svg public domain. Trademarks of their owners.
+
+Light-mode photos (CC0, via Openverse from StockSnap.io)
+light/ind-0.jpg  CC0  "Piggy Bank" by Artsy Crafty  https://stocksnap.io/photo/piggy-bank-ZLEVSWFWZC
+light/ind-1.jpg  CC0  "Hospital Medical" by Direct Media  https://stocksnap.io/photo/hospital-medical-GZWA3OWENX
+light/ind-2.jpg  CC0  "Fashion Clothes" by Hannah Morgan  https://stocksnap.io/photo/fashion-clothes-ZN97ZIF3ZU
+light/ind-3.jpg  CC0  "Industrial Pipes" by André Robillard  https://stocksnap.io/photo/industrial-pipes-C605E19108
+light/ind-4.jpg  CC0  "Architecture Column" by The Building Envelope  https://stocksnap.io/photo/architecture-column-01VGNXPYYL
+light/ind-5.jpg  CC0  "Writing Drawing" by Green Chameleon  https://stocksnap.io/photo/writing-drawing-8Y0EDX4VP9
+light/ind-6.jpg  CC0  "Technology Gadgets" by Mohi Syed  https://stocksnap.io/photo/technology-gadgets-WOCFT5XEQD
+light/ind-7.jpg  CC0  "Warehouse Building" by Jay Mantri  https://stocksnap.io/photo/warehouse-building-2EEE2092E1
+light/cat-cloud-it.jpg  CC0  "Laptop Desk" by Lisa Fotios  https://stocksnap.io/photo/laptop-desk-JCXQS3IVWD
+light/cat-supportive.jpg  CC0  "Seo Computer" by Serpstat  https://stocksnap.io/photo/seo-computer-959IURDRGJ
+light/cat-app-data.jpg  CC0  "Macbook Laptop" by Negative Space  https://stocksnap.io/photo/macbook-laptop-7ULJ7GRFDB
+light/cat-ai.jpg  CC0  "Computer Keyboard" by ALBERT CHERNOGOROV  https://stocksnap.io/photo/computer-keyboard-VP98M357OV
+light/team.jpg  CC0  "Business Meeting" by Direct Media  https://stocksnap.io/photo/business-meeting-SSKSJIBMMP
+light/life.jpg  CC0  "Women Meeting" by Kristin Hardwick  https://stocksnap.io/photo/women-meeting-BYX4AW8RLB
+light/partner.jpg  CC0  "Macbook Laptop" by Caio Resende  https://stocksnap.io/photo/macbook-laptop-9YQBFH7PYQ

@@ -124,7 +124,7 @@
       <div><span class="tag">Who we are</span><h2>A cloud partner that stays after go-live.</h2></div>
       <p class="lead" style="margin-top:0">PandaCorp brings together cloud architects, data engineers and security specialists to help organisations modernise without disruption. We don't hand over a design and walk away. We build it with you and keep it running.</p>
     </div>
-    <img class="photo wide" src="img/team.jpg" alt="A team working through a plan around a meeting table" width="960" height="640" loading="lazy">
+    <img class="photo wide" data-photo="team" src="img/team.jpg" alt="A team working through a plan around a meeting table" width="960" height="640" loading="lazy">
     <div class="steps">
       <div><b>Assess</b><span>Understand workloads, costs and risks</span></div>
       <div><b>Design</b><span>Architect the right mix of cloud and on-prem</span></div>
@@ -157,7 +157,7 @@
         <span class="tag">Life at PandaCorp</span>
         <h2 style="font-size:clamp(26px,3vw,36px)">Small teams, big systems, no busywork.</h2>
         <p class="lead">Hybrid working, certification budgets, and a culture where engineers own what they ship. We learn in public, share on-call fairly, and celebrate the quiet wins, like an outage that never happened.</p>
-        <img class="photo" src="img/life.jpg" alt="Colleagues sharing a laugh over coffee" width="960" height="640" loading="lazy">
+        <img class="photo" data-photo="life" src="img/life.jpg" alt="Colleagues sharing a laugh over coffee" width="960" height="640" loading="lazy">
       </div>
       <div id="roles">
         <ul class="roles" id="rolelist"></ul>
@@ -190,8 +190,8 @@
       <label>Last name *<input id="f-last" name="last_name" required autocomplete="family-name"></label>
       <label>Work email *<input id="f-email" name="email" type="email" required autocomplete="email"></label>
       <label>Phone *<span class="phone"><select id="f-code" name="country_code" aria-label="Country code"><option>+91</option><option>+971</option><option>+65</option><option>+44</option><option>+1</option><option>+61</option></select><input id="f-phone" name="phone" type="tel" required autocomplete="tel-national" pattern="[0-9 \-]{6,15}" title="6 to 15 digits"></span></label>
-      <label>Company name *<input id="f-company" name="company" required autocomplete="organization"></label>
-      <label>Interested in<select id="f-topic" name="topic"></select></label>
+      <label class="full">Company name *<input id="f-company" name="company" required autocomplete="organization"></label>
+      <label class="full">Interested in<select id="f-topic" name="topic"></select></label>
       <label class="full">Message<textarea id="f-msg" name="message" placeholder="Tell us about your project, timelines and current setup"></textarea></label>
       <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
         <button class="btn pri wide" type="submit">Submit requirement</button>
@@ -202,12 +202,7 @@
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr"></span> PandaCorp.</span>
-    <ul><li><a href="#about">About us</a></li><li><a href="#careers">Careers</a></li><li><a href="#contact">Contact</a></li></ul>
-  </div>
-</footer>
+<footer></footer>
 
 <script src="services.js"></script>
 <script>
@@ -275,7 +270,7 @@
     const t = $(`ind-${i}`), row = $('indtabs'); // phones: keep the chosen pill visible in the scrolling row (scrolls the row only, not the page)
     row.scrollTo({left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
     // Photo fills the right of the panel and fades into it; text sits on the left
-    $('indpanel').innerHTML = `<img class="ind-bg" src="img/ind-${i}.jpg" alt="" width="960" height="640">
+    $('indpanel').innerHTML = `<img class="ind-bg" data-photo="ind-${i}" src="${photo(`ind-${i}`)}" alt="" width="960" height="640">
       <div class="ind-body"><h3>${esc(n)}</h3>
       <div class="ind-cols"><div><b>The challenge</b><p>${esc(ch)}</p></div><div><b>How we help</b><p>${esc(help)}</p></div></div>
       <b>Solutions we bring</b><div class="chips">${ids.map(id => `<a href="service.html#${id}">${esc(SERVICES.find(x => x.id === id).name)}</a>`).join('')}</div></div>`;

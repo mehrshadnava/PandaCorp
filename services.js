@@ -399,6 +399,10 @@ const partnerMenu = () => PARTNERS.map(p => `<li><a href="partner.html#${p.id}">
 for (const p of PARTNERS) for (const [n, id] of p.items) console.assert(SERVICES.some(s => s.id === id), `Partner link ${n} -> missing service ${id}`);
 
 // Shared renderers for both pages.
+// Photos come in two sets: img/ suits dark mode, img/light/ suits light mode
+const photo = n => `img/${document.documentElement.dataset.mode === 'light' ? 'light/' : ''}${n}.jpg`;
+const swapPhotos = () => document.querySelectorAll('img[data-photo]').forEach(i => { i.src = photo(i.dataset.photo); });
+addEventListener('modechange', swapPhotos);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const catOf = s => CATEGORIES.find(c => c.id === s.cat);
 const megaMenu = () => CATEGORIES.map(c => `<div><b>${esc(c.name)}</b>${
@@ -437,3 +441,22 @@ const megaMenu = () => CATEGORIES.map(c => `<div><b>${esc(c.name)}</b>${
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 }
+
+// Shared footer: built here so every page gets the same one (plain divs: header styles target nav)
+{
+  const f = document.querySelector('footer'), brand = document.querySelector('header .brand');
+  const cols = [
+    ['Solutions', CATEGORIES.map(c => [c.name, `service.html#${SERVICES.find(s => s.cat === c.id).id}`])],
+    ['Partners', PARTNERS.map(p => [p.name, `partner.html#${p.id}`])],
+    ['Company', [['About us', 'index.html#about'], ['Industries', 'index.html#industries'], ['Careers', 'index.html#careers'], ['Contact', 'index.html#contact']]]
+  ];
+  if (f) f.innerHTML = `<div class="wrap foot">
+    <div class="foot-brand"><a class="brand" href="index.html#home">${brand ? brand.innerHTML : 'PandaCorp'}</a>
+      <p>Cloud, data and AI infrastructure for businesses that need it to just work.</p>
+      <p class="foot-contact"><a href="mailto:hello@pandacorp.example">hello@pandacorp.example</a><a href="tel:+15550102030">+1 555 010 2030</a></p></div>
+    ${cols.map(([h, ls]) => `<div><h3>${h}</h3><ul>${ls.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('')}
+  </div>
+  <div class="wrap foot-bar"><span>© <span id="yr">${new Date().getFullYear()}</span> PandaCorp. All rights reserved.</span><span>Offices in Mumbai, Bengaluru, Dubai and Singapore</span></div>`;
+}
+
+swapPhotos();
