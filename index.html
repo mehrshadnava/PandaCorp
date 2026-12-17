@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaCorp website</title>
+<meta name="claude:search" content="A website for a cloud services company with a dot-globe hero, industry expertise tabs, partner logos and reasons to trust the firm, a delivery timeline, team, an office list beside a dotted world map, careers and a project enquiry form. Services and partners sit in dropdown menus in the top bar. Dark by default with a light mode; a cloud consultancy or managed IT services site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem("mode")||"dark"}catch(e){document.documentElement.dataset.mode="dark"}</script>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="PandaCorp home">
+      <svg viewBox="0 0 32 32" fill="none" stroke-width="2"><circle cx="16" cy="16" r="13" stroke="#6d8bff"/><ellipse cx="16" cy="16" rx="13" ry="5" stroke="#7ee0d0"/><circle cx="16" cy="16" r="3" fill="#e9ecf5"/></svg>
+      PandaCorp
+    </a>
+    <button id="mode" class="mode" type="button" aria-label="Switch to light mode"></button>
+    <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li class="mega-li"><button class="nav-btn" type="button" aria-expanded="false" aria-controls="solnav">Solutions</button>
+          <div class="sub mega" id="solnav"></div></li>
+        <li><button class="nav-btn" type="button" aria-expanded="false" aria-controls="partnav">Partners</button>
+          <ul class="sub" id="partnav"></ul></li>
+        <li><a href="#about">About us</a>
+          <ul class="sub">
+            <li><a href="#about">Who we are</a></li>
+            <li><a href="#team">Our team</a></li>
+            <li><a href="#locations">Locations</a></li>
+          </ul></li>
+        <li><a href="#careers">Careers</a>
+          <ul class="sub">
+            <li><a href="#careers">Why join us</a></li>
+            <li><a href="#life">Life at PandaCorp</a></li>
+            <li><a href="#roles">Join us</a></li>
+          </ul></li>
+        <li><a class="cta" href="#contact">Let's connect</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="tag">Cloud and AI infrastructure</span>
+      <h1>The infrastructure behind what you build next.</h1>
+      <p class="lead">We plan, migrate and run cloud, applications, data and AI for businesses that need them to just work: securely, at scale and around the clock.</p>
+      <div class="acts">
+        <a class="btn pri" href="#industries">Industries we serve</a>
+        <a class="btn" href="#contact">Talk to an expert</a>
+      </div>
+      <div class="stats">
+        <div><b>24×7</b><span>Managed operations</span></div>
+        <div><b>20</b><span>Specialist services</span></div>
+        <div><b>End-to-end</b><span>Assess to operate</span></div>
+      </div>
+    </div>
+    <canvas class="globe" id="globe" role="img" aria-label="Rotating globe with glowing data links between cloud regions"></canvas>
+  </div>
+</section>
+
+<section class="band alt-bg" id="industries">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tag">Industries</span><h2>Industry expertise &amp; solutions</h2></div>
+      <p>Every sector has its own rules, risks and rhythms. We bring solutions shaped around yours.</p>
+    </div>
+    <div class="ind">
+      <div class="ind-tabs" role="tablist" aria-label="Industries" id="indtabs"></div>
+      <div class="ind-panel" role="tabpanel" id="indpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band trust" id="why">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tag">Why PandaCorp</span><h2>Why you should trust PandaCorp</h2></div>
+      <p>Infrastructure is too important to hand to just anyone. These are the commitments behind every engagement, written into our contracts and not just our website.</p>
+    </div>
+    <div class="grid three">
+      <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg><h3>One accountable team</h3><p>The engineers who design your solution also build and run it. No hand-offs, no finger-pointing between vendors.</p></article>
+      <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><h3>Security in every design</h3><p>Least-privilege access, encryption and logging are defaults, built to standards such as ISO 27001 and SOC 2.</p></article>
+      <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>24×7, with clear service levels</h3><p>Real engineers watching your systems day and night, with response times agreed up front.</p></article>
+      <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h3>Backed by leading platforms</h3><p>We partner with AWS, Google, Microsoft Azure and IBM, so you get the right platform for the job, not the one we happen to sell.</p></article>
+      <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg><h3>No lock-in</h3><p>Your architecture, code and documentation belong to you. If you ever leave, we help you hand over cleanly.</p></article>
+      <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Transparent reporting</h3><p>Monthly plain-language reports on uptime, incidents, security and spend, with clear next steps.</p></article>
+    </div>
+    <div class="plogos">
+      <span>Technology partners</span>
+      <a href="partner.html#aws"><img src="img/logo-aws.svg" alt="AWS" style="--h:40px"></a><a href="partner.html#google"><img src="img/logo-google.svg" alt="Google Cloud" style="--h:26px"></a><a href="partner.html#azure"><img src="img/logo-azure.svg" alt="Microsoft Azure" style="--h:32px"></a><a href="partner.html#ibm"><img src="img/logo-ibm.svg" alt="IBM" style="--h:30px"></a>
+    </div>
+    <p class="note">Add client logos and case studies here once customers agree to be named.</p>
+  </div>
+</section>
+
+<section class="band talk-band" id="talk">
+  <div class="wrap talk-head">
+    <h2>Ready to build what moves your business forward?</h2>
+    <p class="lead">Tell us where you want to go. We'll bring the cloud, data and AI expertise to get you there, and stay with you long after launch.</p>
+  </div>
+  <div class="flow">
+    <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g id="streams" fill="none"></g>
+      <circle cx="600" cy="160" r="104" fill="none" stroke="#24305a"/>
+      <circle class="spin" cx="600" cy="160" r="82" fill="none" stroke="#6d8bff" stroke-opacity=".6" stroke-dasharray="2 7"/>
+      <g class="spin slow"><circle cx="600" cy="160" r="128" fill="none" stroke="#1f2740"/><circle cx="600" cy="32" r="4" fill="#7ee0d0"/></g>
+    </svg>
+    <a class="talk-btn" href="#contact">Let's talk</a>
+  </div>
+</section>
+
+<section class="band alt-bg" id="about">
+  <div class="wrap">
+    <div class="two">
+      <div><span class="tag">Who we are</span><h2>A cloud partner that stays after go-live.</h2></div>
+      <p class="lead" style="margin-top:0">PandaCorp brings together cloud architects, data engineers and security specialists to help organisations modernise without disruption. We don't hand over a design and walk away. We build it with you and keep it running.</p>
+    </div>
+    <img class="photo wide" src="img/team.jpg" alt="A team working through a plan around a meeting table" width="960" height="640" loading="lazy">
+    <div class="steps">
+      <div><b>Assess</b><span>Understand workloads, costs and risks</span></div>
+      <div><b>Design</b><span>Architect the right mix of cloud and on-prem</span></div>
+      <div><b>Migrate</b><span>Move and modernise without surprises</span></div>
+      <div><b>Operate</b><span>Monitor, secure and optimise 24×7</span></div>
+    </div>
+
+    <div class="sub-h" id="team"><h3>Our team</h3></div>
+    <div class="team" id="teamgrid"></div>
+
+    <div class="sub-h" id="locations"><h3>Locations</h3></div>
+    <div class="locs">
+      <ul class="loc-list" id="loclist"></ul>
+      <svg class="loc-map" id="locmap" viewBox="0 0 360 140" role="img" aria-label="World map marking our offices in Mumbai, Bengaluru, Dubai and Singapore"></svg>
+    </div>
+
+    <p class="note">Team names and locations are sample content. Photos are free stock images.</p>
+  </div>
+</section>
+
+<section class="band" id="careers">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tag">Careers</span><h2>Why join us</h2></div>
+      <p>Work on real infrastructure problems for real customers, with people who like solving them.</p>
+    </div>
+    <div class="why" id="whygrid"></div>
+    <div class="life" id="life">
+      <div>
+        <span class="tag">Life at PandaCorp</span>
+        <h2 style="font-size:clamp(26px,3vw,36px)">Small teams, big systems, no busywork.</h2>
+        <p class="lead">Hybrid working, certification budgets, and a culture where engineers own what they ship. We learn in public, share on-call fairly, and celebrate the quiet wins, like an outage that never happened.</p>
+        <img class="photo" src="img/life.jpg" alt="Colleagues sharing a laugh over coffee" width="960" height="640" loading="lazy">
+      </div>
+      <div id="roles">
+        <ul class="roles" id="rolelist"></ul>
+        <p class="note">Sample openings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt-bg" id="contact">
+  <div class="wrap two">
+    <div>
+      <span class="tag">Let's connect</span>
+      <h2>Let's talk about your project</h2>
+      <p class="lead">Reliable, well-run infrastructure prevents the costly downtime, data loss and slow systems that come from limited support. Tell us what you have today, and we'll show you how it can be improved or built from the ground up.</p>
+      <div class="acc">
+        <details name="step" open><summary><i>Step 1</i>Connect with a specialist</summary><p>Once we receive your request, a specialist reaches out within one business day to understand your goals, timelines and constraints.</p></details>
+        <details name="step"><summary><i>Step 2</i>Project discussion</summary><p>A working session with our architects to walk through your current environment, requirements and what success looks like.</p></details>
+        <details name="step"><summary><i>Step 3</i>Evaluation and proposal</summary><p>We assess the options and send a clear proposal covering scope, architecture, timeline, team and cost, with no hidden extras.</p></details>
+        <details name="step"><summary><i>Step 4</i>Collaboration and delivery</summary><p>We deliver in agreed phases with regular demos and reports, then stay on to run and improve what we've built together.</p></details>
+      </div>
+      <div class="info">
+        <div><b>Email</b><span>hello@pandacorp.example</span></div>
+        <div><b>Phone</b><span>+1 555 010 2030</span></div>
+      </div>
+    </div>
+    <form id="form">
+      <h3 class="full form-h">Share your requirement</h3>
+      <label>First name *<input id="f-first" name="first_name" required autocomplete="given-name"></label>
+      <label>Last name *<input id="f-last" name="last_name" required autocomplete="family-name"></label>
+      <label>Work email *<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+      <label>Phone *<span class="phone"><select id="f-code" name="country_code" aria-label="Country code"><option>+91</option><option>+971</option><option>+65</option><option>+44</option><option>+1</option><option>+61</option></select><input id="f-phone" name="phone" type="tel" required autocomplete="tel-national" pattern="[0-9 \-]{6,15}" title="6 to 15 digits"></span></label>
+      <label>Company name *<input id="f-company" name="company" required autocomplete="organization"></label>
+      <label>Interested in<select id="f-topic" name="topic"></select></label>
+      <label class="full">Message<textarea id="f-msg" name="message" placeholder="Tell us about your project, timelines and current setup"></textarea></label>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <button class="btn pri wide" type="submit">Submit requirement</button>
+        <span id="sent" role="status"></span>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> PandaCorp.</span>
+    <ul><li><a href="#about">About us</a></li><li><a href="#careers">Careers</a></li><li><a href="#contact">Contact</a></li></ul>
+  </div>
+</footer>
+
+<script src="services.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  $('solnav').innerHTML = megaMenu();
+  $('f-topic').innerHTML = CATEGORIES.map(c => `<optgroup label="${esc(c.name)}">${
+    SERVICES.filter(s => s.cat === c.id).map(s => `<option>${esc(s.name)}</option>`).join('')}</optgroup>`).join('')
+    + '<option>Partner solutions</option><option>Careers</option><option>Something else</option>';
+  // Pre-select the service a visitor came from (set on service.html)
+  try { const t = sessionStorage.getItem('topic'); if (t) { $('f-topic').value = t; sessionStorage.removeItem('topic'); } } catch {}
+
+  const team = [['Aarav Mehta','Founder & CEO'],['Sara Khan','Head of Cloud Architecture'],['Daniel Ortiz','Director, AI Platforms'],['Priya Nair','Head of Security Operations']];
+  $('teamgrid').innerHTML = team.map(([n,r]) =>
+    `<div class="person"><div class="av">${n.split(' ').map(w=>w[0]).join('')}</div><div><b>${n}</b><span>${r.replace('&','&amp;')}</span></div></div>`).join('');
+
+
+
+  const why = [
+    ['Meaningful work','Build and run systems that businesses depend on every day.'],
+    ['Grow fast','Funded certifications, mentoring, and room to move between cloud, AI and security.'],
+    ['Flexible by default','Hybrid working and outcome-based teams. We care what you ship, not where you sit.'],
+    ['Fair rewards','Competitive pay, health cover for your family, and recognition that\'s more than a slide.']
+  ];
+  $('whygrid').innerHTML = why.map(([t,d]) => `<div><b>${t}</b><p>${d}</p></div>`).join('');
+
+  const roles = [['Cloud Solutions Architect','Mumbai · Hybrid'],['Site Reliability Engineer','Bengaluru · Hybrid'],['Security Analyst (SOC)','Mumbai · On-site'],['MLOps Engineer','Remote']];
+  $('rolelist').innerHTML = roles.map(([t,l]) =>
+    `<li><div><b>${t}</b><br><span>${l}</span></div><a href="#contact" data-role="${t}">Apply</a></li>`).join('');
+  $('rolelist').addEventListener('click', e => {
+    const a = e.target.closest('a[data-role]'); if (!a) return;
+    $('f-topic').value = 'Careers';
+    $('f-msg').value = `I'd like to apply for the ${a.dataset.role} role.`;
+  });
+
+  // shortcut: form is not wired to a backend yet; point it at your email/CRM endpoint before launch
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    $('sent').textContent = 'Thanks! Preview only: this form isn\'t connected yet, so nothing was sent.';
+  });
+
+  const nav = $('nav'), menu = $('menu');
+  menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
+
+  $('partnav').innerHTML = partnerMenu();
+
+  // Industry expertise: [name, challenge, how we help, related service ids]
+  const IND = [
+    ['Banking, financial services & insurance','Strict regulation, always-on digital channels and rising fraud.','Secure, compliant hybrid cloud, real-time fraud analytics and tested disaster recovery for core systems.',['cloud-security','disaster-recovery','machine-learning','database-management']],
+    ['Healthcare & life sciences','Sensitive patient data, legacy clinical systems and fast-growing imaging workloads.','Protected private and hybrid cloud, AI for clinical documents and imaging, and dependable backup.',['cloud-security','artificial-intelligence','disaster-recovery','app-modernization']],
+    ['Retail & e-commerce','Traffic peaks, scattered customer data and thin margins.','Elastic cloud for peak seasons, unified customer data and AI-driven demand forecasting.',['cloud-migration','data-analytics','machine-learning','devops']],
+    ['Manufacturing','Ageing plant systems, unplanned downtime and disconnected data.','Edge-to-cloud platforms, predictive maintenance and a modernized ERP landscape.',['machine-learning','app-modernization','it-infrastructure','remote-infrastructure']],
+    ['Government & public sector','Data sovereignty, security mandates and rising citizen expectations.','Sovereign-ready infrastructure, secure digital services and 24×7 managed operations.',['cloud-security','cloud-implementation','custom-software','cloud-managed']],
+    ['Education','Seasonal demand, hybrid learning and limited IT budgets.','Scalable learning platforms, Google Workspace or Microsoft 365 rollouts and managed IT.',['cloud-managed','it-infrastructure','custom-software','data-analytics']],
+    ['Telecom & media','Huge data volumes, low-latency delivery and fast product cycles.','High-throughput data platforms, DevOps automation and AI agents for customer experience.',['devops','data-analytics','ai-agents','hyperscaler']],
+    ['Logistics & transportation','Real-time tracking, route efficiency and many connected partners.','Integrated APIs, real-time analytics and machine learning for route and demand optimization.',['ai-integration','data-analytics','machine-learning','custom-software']]
+  ];
+  const SHORT = ['Banking & finance', 'Healthcare', 'Retail', 'Manufacturing', 'Government', 'Education', 'Telecom & media', 'Logistics'];
+  $('indtabs').innerHTML = SHORT.map((n, i) => `<button role="tab" id="ind-${i}" aria-controls="indpanel" aria-selected="${!i}">${esc(n)}</button>`).join('');
+  const pick = i => {
+    const [n, ch, help, ids] = IND[i];
+    for (const b of $('indtabs').children) b.setAttribute('aria-selected', b.id === `ind-${i}`);
+    $('indpanel').setAttribute('aria-labelledby', `ind-${i}`);
+    const t = $(`ind-${i}`), row = $('indtabs'); // phones: keep the chosen pill visible in the scrolling row (scrolls the row only, not the page)
+    row.scrollTo({left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
+    // Photo fills the right of the panel and fades into it; text sits on the left
+    $('indpanel').innerHTML = `<img class="ind-bg" src="img/ind-${i}.jpg" alt="" width="960" height="640">
+      <div class="ind-body"><h3>${esc(n)}</h3>
+      <div class="ind-cols"><div><b>The challenge</b><p>${esc(ch)}</p></div><div><b>How we help</b><p>${esc(help)}</p></div></div>
+      <b>Solutions we bring</b><div class="chips">${ids.map(id => `<a href="service.html#${id}">${esc(SERVICES.find(x => x.id === id).name)}</a>`).join('')}</div></div>`;
+  };
+  $('indtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.id.slice(4)); });
+  $('indtabs').addEventListener('keydown', e => { // arrow keys move between industries
+    const d = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key]; if (!d) return;
+    e.preventDefault(); const i = (+document.activeElement.id.slice(4) + d + IND.length) % IND.length; pick(i); $(`ind-${i}`).focus();
+  });
+  pick(0);
+
+  // "Let's talk" band: light streams flowing into the button from the left and out to the right
+  const ys = [30, 75, 120, 160, 200, 245, 290];
+  $('streams').innerHTML = ys.map((y, i) => {
+    const inP = `M0 ${y}C260 ${y} 380 160 505 160`, outP = `M695 160C820 160 940 ${y} 1200 ${y}`, col = i % 2 ? '#7ee0d0' : '#6d8bff', dur = 3 + (i % 3);
+    return [inP, outP].map(d => `<path d="${d}" stroke="#1f2a4d"/><path class="stream" d="${d}" stroke="${col}" style="animation-duration:${dur}s;animation-delay:-${i * .7}s"/>`).join('');
+  }).join('');
+  $('yr').textContent = new Date().getFullYear();
+
+  // Hero globe: dot-matrix sphere with elevated links between cloud regions
+  const cv = $('globe'), ctx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Land mask: 2° grid (180 x 90, north first), built from Natural Earth land polygons (world-atlas land-50m)
+  const MASK = Uint8Array.from(atob("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAf/AAAAAAAAAAAAAAAAAAAAAAAAx37///+AAAAAEoABAAAAAAAAAAAAAIe8P///wAA8AAAAAA8AAAAAAAAAAAwAjw////4AAIAAAAAAHAAAAAAAAAAAKgvwAf//wAAAAADAAP/wAHIAAAAAADoj38AP/+gAAAAAEAH///MAAAAgBgAAfw3/gD/+gAAAAAEHe///+/9gBAP/6/nbcrwD/+AAAH/Ah7H////////4H//////g8H/gAAAf/6//f////////Mf/////9H4D4AeAA+ev///////////AP/////4A0B4AAAD5/////////////Af3////gHgA4AAAD5///////////LwAHgH///gHkAAAACG4/////////+AIAABAC///4D+AAAAGAx/////////4A4AAAABf///n/gAAAOCB/////////4A4AAAAAf///3/wAAAbH//////////9AgAAAAAP/////wAAAD///////////9AAAAAAAB////8YAAAB///////////8AAAAAAAD////8EAAAB///vv//////5AAAAAAAD////2AAAAB/f5fP//////wAAAAAAAD////gAAAAfxnwPP//////jAAAAAAAD///+AAAAAPCb3/n/////+AAAAAAAAD///8AAAAAfAJf/H////+ECAAAAAAAB///8AAAAAGDRf/n/////mMAAAAAAAA///8AAAAAH+Ai///////E8AAAAAAAAf//wAAAAAP/AA///////BgAAAAAAAAP//gAAAAAf/73///////gAAAAAAAAAD/AQAAAAAf//9/f/////gAAAAAAAAAF+AQAAAAB///+/n/////AAAAAAAAAAC+AAAAAAB///+fwH///+AAAAAAAAAAAeAwAAAAD////f/D///8gAAAAAAAAAAeGEAAAAD////v+B/j/AAAAAAAAAAAAPMAwAAAD////n+AfB+gAAAAAAAAAAAD8AAAAAD////34AeBfAgAAAAAAAAAAAPAAAAAH////3gAcAfAgAAAAAAAAAAADAAAAAD////6AAcAfggAAAAAAAAAAABBwAAAD////8wAMATAIAAAAAAAAAAAAr/AAAB/////gAIASAAAAAAAAAAAAAAH/gAAA/////gACAAAIAAAAAAAAAAAAH/8AAAYH///AAAAsGAAAAAAAAAAAAAH/+AAAAB//+AAAAUOAAAAAAAAAAAAAP/+AAAAB//8AAAAc+gAAAAAAAAAAAAP//gAAAD//4AAAAMeBgAAAAAAAAAAAP//8AAAB//wAAAAGdCuAAAAAAAAAAAf///AAAA//wAAAACAAHgAAAAAAAAAAP///gAAA//wAAAAB4AHwgAAAAAAAAAH///AAAA//wAAAAACIDQIAAAAAAAAAH//+AAAAf/wAAAAAAAAAAAAAAAAAAAD//+AAAA//wgAAAAABxAAAAAAAAAAAD//8AAAA//wgAAAAAHxgBAAAAAAAAAA//8AAAA//jgAAAAAf/gAAAAAAAAAAAf/8AAAA//DgAAAAAf/gAAAAAAAAAAAf/8AAAAf/DAAAAAD//4CAAAAAAAAAAf/wAAAAf/DAAAAAH//4AAAAAAAAAAAf/AAAAAf+DAAAAAH//8AAAAAAAAAAAf/AAAAAP8AAAAAAH//+AAAAAAAAAAA/+AAAAAP8AAAAAAH//+AAAAAAAAAAA/8AAAAAH4AAAAAAD//+AAAAAAAAAAA/8AAAAAHwAAAAAADwf8AAAAAAAAAAA/gAAAAAAAAAAAAACAP4AAAAAAAAAAB/wAAAAAAAAAAAAAAAD4AEAAAAAAAAB+AAAAAAAAAAAAAAAAAAAGAAAAAAAAB6AAAAAAAAAAAAAAAAAwAMAAAAAAAAA8AAAAAAAAAAAAAAAAAQAYAAAAAAAAB4AAAAAAAAAAAAAAAAAAAwAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAACAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAA8AAf/8d/AAAAAAAAAAAAsAAAAAAACP/+H//////AAAAAAAAAAC+AAAAIf////8////////AAAAAAAcMCPAAAB//////7////////gAAAD/8D//8AAAH//////////////4AAAH/////8AAAP///////////////4AAIf/////gwBwf///////////////4AAAP//////wAC////////////////wAGI///////+f//////////////////A/8////////////////////////////////////////////////////////////////////////////////////////"), ch => ch.charCodeAt(0));
+  const isLand = (la, lo) => { const i = Math.min(89, Math.floor((90 - la) / 2)) * 180 + Math.min(179, Math.floor((lo + 180) / 2)); return (MASK[i >> 3] >> (7 - (i & 7))) & 1; };
+
+  // Locations: list beside a flat dot map from the same land mask (one path; each dot is a round-capped zero-length line)
+  const locs = [['Mumbai','India','Headquarters',19.08,72.88],['Bengaluru','India','Engineering hub',12.97,77.59],['Dubai','United Arab Emirates','Middle East',25.2,55.27],['Singapore','Singapore','Asia Pacific',1.35,103.82]];
+  const mx = lo => lo + 180, my = la => 80 - la; // equirectangular, 80°N to 60°S
+  let dots = '';
+  for (let la = 79; la > -60; la -= 2) for (let lo = -179; lo < 180; lo += 2) if (isLand(la, lo)) dots += `M${mx(lo)} ${my(la)}h0`;
+  $('loclist').innerHTML = locs.map(([c, k, r], i) => `<li><button type="button" data-i="${i}"><b>${c}</b><span>${r} · ${k}</span></button></li>`).join('');
+  const pickLoc = i => {
+    const [c, , , la, lo] = locs[i];
+    $('locmap').innerHTML = `<path class="land" d="${dots}"/>`
+      + locs.map(([, , , a, o], j) => j === i ? '' : `<circle class="pin" cx="${mx(o)}" cy="${my(a)}" r="2.2"/>`).join('')
+      + `<circle class="ring" cx="${mx(lo)}" cy="${my(la)}" r="6"/><circle class="pin on" cx="${mx(lo)}" cy="${my(la)}" r="2.8"/><text x="${mx(lo) + 9}" y="${my(la) + 3}">${c}</text>`;
+    for (const b of $('loclist').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.i == i);
+  };
+  const onLoc = e => { const b = e.target.closest('button'); if (b) pickLoc(+b.dataset.i); };
+  for (const ev of ['click', 'mouseover', 'focusin']) $('loclist').addEventListener(ev, onLoc);
+  pickLoc(0);
+  const pts = [], DEG = 180 / Math.PI;
+  for (let i = 0, N = 7000; i < N; i++) { // even spread of dots (Fibonacci sphere)
+    const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), th = i * 2.39996;
+    const x = Math.cos(th) * r, z = Math.sin(th) * r;
+    pts.push([x, y, z, isLand(Math.asin(y) * DEG, Math.atan2(x, z) * DEG)]);
+  }
+  const ll = (la, lo) => { la *= Math.PI / 180; lo *= Math.PI / 180; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; };
+  const hubs = [[19,73],[1,104],[50,8],[39,-77],[35,139],[-33,151],[-23,-46],[25,55],[51,0],[-26,28],[22,114],[13,80]].map(([a, b]) => ll(a, b));
+  const S = 60, arcs = [[0,1],[0,2],[0,7],[2,3],[1,4],[1,5],[3,6],[7,2],[4,3],[0,5],[11,10],[10,4],[7,9],[8,3],[0,9],[11,1],[2,8]].map(([i, j]) => {
+    const a = hubs[i], b = hubs[j], w = Math.acos(a[0]*b[0] + a[1]*b[1] + a[2]*b[2]), h = .03 + .1 * w / Math.PI, out = [];
+    for (let k = 0; k <= S; k++) {
+      const t = k / S, f1 = Math.sin((1 - t) * w) / Math.sin(w), f2 = Math.sin(t * w) / Math.sin(w), s = 1 + h * Math.sin(Math.PI * t);
+      out.push([0, 1, 2].map(d => (a[d] * f1 + b[d] * f2) * s));
+    }
+    return out;
+  });
+  const tilt = .38, ct = Math.cos(tilt), st = Math.sin(tilt);
+  let W = 0, R = 0, c = 0, dpr = 1, vis = true;
+  const proj = ([x, y, z], ang) => {
+    const ca = Math.cos(ang), sa = Math.sin(ang), x1 = x * ca + z * sa, z1 = -x * sa + z * ca;
+    return [c + x1 * R, c - (y * ct - z1 * st) * R, y * st + z1 * ct];
+  };
+  const hidden = ([x, y, z]) => z < 0 && Math.hypot(x - c, y - c) < R; // behind the sphere
+  // Globe colours per mode (canvas cannot read CSS variables directly)
+  const PAL = {
+    dark: {halo:"109,139,255", glow:.28, s1:"#1c2758", s2:"#070a17", dot:"#aabeff", land:[.35, .65], sea:[.03, .07], rim:"rgba(140,165,255,.35)", a:"125,152,255", b:"126,224,208", hub:"#e9ecf5"},
+    light: {halo:"120,140,240", glow:.16, s1:"#ffffff", s2:"#e4e9fb", dot:"#4a62d6", land:[.5, .45], sea:[.05, .08], rim:"rgba(90,112,220,.22)", a:"90,112,220", b:"28,150,134", hub:"#3550d8"}
+  };
+  const draw = t => {
+    const P = PAL[document.documentElement.dataset.mode] || PAL.dark;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, W);
+    const ang = -1.05 - t * .00005;
+    let g = ctx.createRadialGradient(c, c, R * .92, c, c, W * .5);
+    g.addColorStop(0, `rgba(${P.halo},${P.glow})`); g.addColorStop(1, `rgba(${P.halo},0)`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, W);
+    g = ctx.createRadialGradient(c - R * .35, c - R * .4, R * .1, c, c, R);
+    g.addColorStop(0, P.s1); g.addColorStop(1, P.s2);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R, 0, 7); ctx.fill();
+    // Round dots, grouped into 8 depth bands per land/sea so each band is one fill
+    const bands = Array.from({length: 16}, () => new Path2D());
+    for (const p of pts) {
+      const [x, y, z] = proj(p, ang);
+      if (z <= 0) continue;
+      const r = p[3] ? .5 + .75 * z : .35 + .3 * z; // continents larger, oceans faint
+      const b = bands[(p[3] ? 8 : 0) + Math.min(7, z * 8 | 0)];
+      b.moveTo(x + r, y); b.arc(x, y, r, 0, 7);
+    }
+    ctx.fillStyle = P.dot;
+    bands.forEach((b, i) => {
+      const [lo, span] = i < 8 ? P.sea : P.land;
+      ctx.globalAlpha = lo + span * ((i % 8) + .5) / 8; ctx.fill(b);
+    });
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = P.rim; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(c, c, R, 0, 7); ctx.stroke();
+    arcs.forEach((arc, i) => {
+      const Q = arc.map(p => proj(p, ang)), col = i % 2 ? P.b : P.a;
+      ctx.strokeStyle = `rgba(${col},.35)`; ctx.lineWidth = 1; ctx.beginPath();
+      Q.forEach((q, k) => { if (hidden(q)) return; k && !hidden(Q[k - 1]) ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+      ctx.stroke();
+      const head = Math.floor(((t * .00022 + i * .37) % 1) * S); // travelling pulse with a fading trail
+      for (let k = Math.max(0, head - 12); k <= head; k++) {
+        if (hidden(Q[k])) continue;
+        const f = 1 - (head - k) / 12;
+        ctx.fillStyle = `rgba(${col},${(f * .95).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(Q[k][0], Q[k][1], .5 + 1.2 * f, 0, 7); ctx.fill();
+      }
+    });
+    hubs.forEach((hb, i) => {
+      const [x, y, z] = proj(hb, ang);
+      if (z <= .05) return;
+      ctx.strokeStyle = `rgba(${P.b},${(.45 * z).toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.stroke();
+      ctx.fillStyle = P.hub; ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill();
+    });
+  };
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; R = W * .355; c = W / 2;
+    cv.width = cv.height = Math.round(W * dpr);
+    draw(still ? 0 : performance.now());
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }); io.observe(cv);
+  const tick = t => { if (vis) draw(t); requestAnimationFrame(tick); };
+  if (!still) requestAnimationFrame(tick);
+  addEventListener('modechange', () => draw(still ? 0 : performance.now()));
+}
+</script>
+</body>
+</html>

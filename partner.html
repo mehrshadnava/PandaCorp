@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaCorp partners</title>
+<meta name="claude:search" content="Technology partner pages for a cloud services company: AWS, Google, Microsoft Azure and IBM. Each page lists the partner offerings with descriptions and links to the related service, reasons to work with the company on that platform, and a contact call to action. Dark, minimal, futuristic styling matching the company site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem("mode")||"dark"}catch(e){document.documentElement.dataset.mode="dark"}</script>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html#home" aria-label="PandaCorp home">
+      <svg viewBox="0 0 32 32" fill="none" stroke-width="2"><circle cx="16" cy="16" r="13" stroke="#6d8bff"/><ellipse cx="16" cy="16" rx="13" ry="5" stroke="#7ee0d0"/><circle cx="16" cy="16" r="3" fill="#e9ecf5"/></svg>
+      PandaCorp
+    </a>
+    <button id="mode" class="mode" type="button" aria-label="Switch to light mode"></button>
+    <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li class="mega-li"><button class="nav-btn" type="button" aria-expanded="false" aria-controls="solnav">Solutions</button>
+          <div class="sub mega" id="solnav"></div></li>
+        <li><button class="nav-btn" type="button" aria-expanded="false" aria-controls="partnav">Partners</button>
+          <ul class="sub" id="partnav"></ul></li>
+        <li><a href="index.html#about">About us</a>
+          <ul class="sub">
+            <li><a href="index.html#about">Who we are</a></li>
+            <li><a href="index.html#team">Our team</a></li>
+            <li><a href="index.html#locations">Locations</a></li>
+          </ul></li>
+        <li><a href="index.html#careers">Careers</a>
+          <ul class="sub">
+            <li><a href="index.html#careers">Why join us</a></li>
+            <li><a href="index.html#life">Life at PandaCorp</a></li>
+            <li><a href="index.html#roles">Join us</a></li>
+          </ul></li>
+        <li><a class="cta" href="index.html#contact">Let's connect</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band hero svc-hero">
+  <div class="wrap">
+    <div>
+      <p class="crumb">Partners / <span id="p-crumb"></span></p>
+      <span class="tag" id="p-tag"></span>
+      <h1 id="p-title"></h1>
+      <p class="lead" id="p-intro"></p>
+      <div class="acts">
+        <a class="btn pri talk" href="index.html#contact">Talk to an expert</a>
+        <a class="btn" href="#offers">See offerings</a>
+      </div>
+    </div>
+    <figure class="hero-photo"><img src="img/partner.jpg" alt="" width="960" height="640"><span class="badge name" id="p-mark"></span></figure>
+  </div>
+</section>
+
+<section class="band" id="offers">
+  <div class="wrap">
+    <div class="head"><div><span class="tag">Offerings</span><h2 id="p-offers-h"></h2></div>
+      <p>Each offering is delivered by our own engineers and backed by the full service behind it.</p></div>
+    <div class="grid" id="p-offers"></div>
+  </div>
+</section>
+
+<section class="band alt-bg">
+  <div class="wrap">
+    <div class="head"><div><span class="tag">Why us</span><h2 id="p-why-h"></h2></div></div>
+    <div class="why" id="p-why" style="margin-bottom:0"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="life">
+      <div>
+        <span class="tag">Let's connect</span>
+        <h2 style="font-size:clamp(26px,3vw,36px)" id="p-cta"></h2>
+        <p class="lead">Tell us what you run today and where you want to get to. An engineer will reply within one business day.</p>
+        <div class="acts"><a class="btn pri talk" href="index.html#contact">Start a conversation</a></div>
+      </div>
+      <div>
+        <p style="margin-bottom:8px">Other partners</p>
+        <ul class="roles" id="p-more"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> PandaCorp.</span>
+    <ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#careers">Careers</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+  </div>
+</footer>
+
+<script src="services.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  $('solnav').innerHTML = megaMenu();
+  $('partnav').innerHTML = partnerMenu();
+
+  // shortcut: one template routed by #hash, like service.html; generate static pages per partner for SEO on a real host
+  const show = () => {
+    const p = PARTNERS.find(x => x.id === location.hash.slice(1)) || PARTNERS[0];
+    document.title = `${p.name} | PandaCorp`;
+    $('p-crumb').textContent = p.name;
+    $('p-tag').textContent = `${p.name} partner`;
+    $('p-title').textContent = p.title;
+    $('p-intro').textContent = p.intro;
+    $('p-mark').textContent = p.name;
+    $('p-mark').style.borderColor = p.color;
+    $('p-offers-h').textContent = `What we deliver on ${p.name}`;
+    $('p-offers').innerHTML = p.items.map(([n, id, d]) => `<article class="card"><h3>${esc(n)}</h3><p>${esc(d)}</p>
+      <p style="margin-top:16px"><a class="more" href="service.html#${id}">${esc(SERVICES.find(s => s.id === id).name)}</a></p></article>`).join('');
+    $('p-why-h').textContent = `Why work with us on ${p.name}`;
+    $('p-why').innerHTML = p.why.map(([t, d]) => `<div><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('');
+    $('p-cta').textContent = `Let's talk about your ${p.name} plans.`;
+    $('p-more').innerHTML = PARTNERS.filter(x => x !== p).map(x => `<li><b>${esc(x.name)}</b><a href="partner.html#${x.id}">View</a></li>`).join('');
+    window.scrollTo(0, 0);
+  };
+  show();
+  addEventListener('hashchange', show);
+
+  // Pre-select "Partner solutions" in the home page contact form
+  document.addEventListener('click', e => {
+    if (e.target.closest('.talk')) try { sessionStorage.setItem('topic', 'Partner solutions'); } catch {}
+  });
+
+  const nav = $('nav'), menu = $('menu');
+  menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
+  $('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+Free stock photos (CC0, no attribution required), found via Openverse from StockSnap.io
+ind-0.jpg  CC0  "Bank Finance" by Artsy Crafty  https://stocksnap.io/photo/bank-finance-OLL4BSGLBE
+ind-1.jpg  CC0  "Doctors Hospital" by Oles kanebckuu  https://stocksnap.io/photo/doctors-hospital-5YUFL6LC0E
+ind-2.jpg  CC0  "Clothes Clothing" by Artificial Photography  https://stocksnap.io/photo/clothes-clothing-KJ9ZK1L8WS
+ind-3.jpg  CC0  "Industrial Factory" by Leeroy  https://stocksnap.io/photo/industrial-factory-B144524308
+ind-4.jpg  CC0  "Pillars Building" by Bob Richards  https://stocksnap.io/photo/pillars-building-SQVO2ZWI2I
+ind-5.jpg  CC0  "People Girls" by Brodie Vissers  https://stocksnap.io/photo/people-girls-Y2AHVPYB51
+ind-6.jpg  CC0  "Phone Hand" by Matt Moloney  https://stocksnap.io/photo/phone-hand-OMHRCBTI8N
+ind-7.jpg  CC0  "Technology Aeronautics" by SpaceX  https://stocksnap.io/photo/technology-aeronautics-TDJZ0NYITW
+cat-cloud-it.jpg  CC0  "Servers Woman" by Christina Morillo  https://stocksnap.io/photo/servers-woman-ZYGIOUX4QU
+cat-supportive.jpg  CC0  "Desktop Computer" by Dave Meier  https://stocksnap.io/photo/desktop-computer-B4145FFE64
+cat-app-data.jpg  CC0  "Code Coding" by Negative Space  https://stocksnap.io/photo/code-coding-FSPLFPQBCZ
+cat-ai.jpg  CC0  "Abstract Flowing" by Vidsplay  https://stocksnap.io/photo/abstract-flowing-A3KPSZEFND
+team.jpg  CC0  "Business Meeting" by Direct Media  https://stocksnap.io/photo/business-meeting-Z1ZIMB54UM
+life.jpg  CC0  "Business Women" by Direct Media  https://stocksnap.io/photo/business-women-BOWOZQBREK
+partner.jpg  CC0  "Charts Graphs" by Raymond Sam  https://stocksnap.io/photo/charts-graphs-OOOQUFW69J
+
+Partner logos (Wikimedia Commons): logo-aws.svg Apache-2.0 (Amazon); logo-google.svg, logo-azure.svg, logo-ibm.svg public domain. Trademarks of their owners.
