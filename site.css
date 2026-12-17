@@ -1,6 +1,6 @@
 /* Dark is the default look; [data-mode=light] swaps the palette. The toggle sets data-mode (see services.js). */
-:root{color-scheme:dark;--bg:#080a12;--bg2:#0e1220;--line:#1f2740;--line2:#34406b;--line3:#2a3664;--ink:#e9ecf5;--mute:#9aa3bc;--note:#7a84a3;--acc:#6d8bff;--acc-h:#89a1ff;--acc2:#7ee0d0;--on-acc:#060814;--card:#0f1424;--hdr:rgba(8,10,18,.78);--glow:#141c3a;--soft:#121a38;--grad:#1a2550;--grad2:#16204a}
-:root[data-mode=light]{color-scheme:light;--bg:#f7f8fc;--bg2:#eef1f9;--line:#dde2ef;--line2:#c3cbe3;--line3:#cfd6ea;--ink:#0d1226;--mute:#4a536b;--note:#5d6680;--acc:#3550d8;--acc-h:#2a43c0;--acc2:#0b7f70;--on-acc:#ffffff;--card:#ffffff;--hdr:rgba(247,248,252,.85);--glow:#dfe5ff;--soft:#e6ebfb;--grad:#e3e9ff;--grad2:#e6ebff}
+:root{color-scheme:dark;--bg:#080a12;--bg2:#0e1220;--line:#1f2740;--line2:#34406b;--line3:#2a3664;--ink:#e9ecf5;--mute:#9aa3bc;--note:#7a84a3;--acc:#6d8bff;--acc-h:#89a1ff;--acc2:#4ade80;--on-acc:#060814;--card:#0f1424;--hdr:rgba(8,10,18,.78);--glow:#141c3a;--soft:#121a38;--grad:#1a2550;--grad2:#16204a}
+:root[data-mode=light]{color-scheme:light;--bg:#f7f8fc;--bg2:#eef1f9;--line:#dde2ef;--line2:#c3cbe3;--line3:#cfd6ea;--ink:#0d1226;--mute:#4a536b;--note:#5d6680;--acc:#3550d8;--acc-h:#2a43c0;--acc2:#147a3a;--on-acc:#ffffff;--card:#ffffff;--hdr:rgba(247,248,252,.85);--glow:#dfe5ff;--soft:#e6ebfb;--grad:#e3e9ff;--grad2:#e6ebff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -24,7 +24,6 @@ img,svg{max-width:100%}
 header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:24px;height:68px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px}
-.brand svg{width:28px;height:28px}
 nav{margin-left:auto}
 nav>ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
 nav li{position:relative}
@@ -64,7 +63,7 @@ nav li:hover>.sub,nav li:focus-within>.sub,nav li.open>.sub{opacity:1;visibility
 /* Solutions */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .2s}
-.card:hover{border-color:var(--line2)}
+.card:hover{border-color:color-mix(in srgb,var(--acc2) 50%,var(--line))}
 .card svg{width:40px;height:40px;margin-bottom:22px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .card p{margin-top:10px;font-size:15px}
 .card.alt{background:linear-gradient(140deg,var(--grad),var(--card) 70%);border-color:var(--line2)}
@@ -203,12 +202,17 @@ nav li.mega-li{position:static}
 
 /* Industries */
 /* Industries: pill tabs above a full-width panel; the photo fills its right side and fades into the card */
-.ind{display:grid;gap:20px}
-.ind-tabs{position:relative;display:flex;flex-wrap:wrap;gap:6px}
-.ind-tabs button{font:500 14px Inter,sans-serif;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:0 15px;min-height:44px;cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
-.ind-tabs button:hover{color:var(--ink);border-color:var(--line2)}
-.ind-tabs button[aria-selected=true]{color:var(--on-acc);background:var(--acc);border-color:var(--acc)}
-.ind-panel{position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,48px)}
+/* Tabs form the top row of one card with the panel; the chosen tab opens into the panel below it */
+.ind{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ind-tabs{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--bg2);border-bottom:1px solid var(--line)}
+.ind-tabs button{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;padding:18px 8px 16px;font:500 13px/1.3 Inter,sans-serif;text-align:center;color:var(--mute);background:none;border:0;border-right:1px solid var(--line);cursor:pointer;transition:color .2s,background-color .2s}
+.ind-tabs button:last-child{border-right:0}
+.ind-tabs svg{width:26px;height:26px}
+.ind-tabs button:hover{color:var(--ink)}
+.ind-tabs button[aria-selected=true]{color:var(--ink);background:var(--card)}
+.ind-tabs button[aria-selected=true] svg{color:var(--acc2)}
+.ind-tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acc2)}
+.ind-panel{position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center;padding:clamp(24px,4vw,48px)}
 .ind-bg{position:absolute;top:0;right:0;width:58%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%);mask-image:linear-gradient(90deg,transparent,#000 50%)}
 .ind-body{position:relative;width:min(100%,46%)} /* text ends where the photo fade starts */
 .ind-panel h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:20px}
@@ -216,7 +220,7 @@ nav li.mega-li{position:static}
 .ind-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
 .ind-cols p{font-size:15px;margin:0}
 .ind-body .chips a{background:var(--card)}
-@media(max-width:860px){.ind-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.ind-tabs button{flex:none}.ind-panel{display:block;min-height:0}.ind-bg{position:static;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;-webkit-mask-image:none;mask-image:none;margin-bottom:18px}.ind-cols{grid-template-columns:1fr;gap:12px}.ind-body{width:100%}}
+@media(max-width:860px){.ind-tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(112px,1fr);overflow-x:auto}.ind-panel{display:block;min-height:0}.ind-bg{position:static;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;-webkit-mask-image:none;mask-image:none;margin-bottom:18px}.ind-cols{grid-template-columns:1fr;gap:12px}.ind-body{width:100%}}
 
 /* Contact: steps accordion + requirement form */
 .acc{display:grid;gap:10px;margin-top:28px}
@@ -244,8 +248,9 @@ nav li.mega-li{position:static}
 [stroke="#24305a"],[stroke="#1f2740"],[stroke="#1f2a4d"]{stroke:var(--line)}[stroke="#34406b"]{stroke:var(--line2)}
 
 /* Light/dark toggle */
-.mode{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.mode{position:fixed;right:20px;bottom:20px;z-index:30;width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)} /* floating, outside the header so its blur does not trap position:fixed */
 .mode:hover{border-color:var(--acc)}
+@media(max-width:560px){.mode{width:44px;height:44px;right:12px;bottom:12px}}
 .mode svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 
 /* Phones */
@@ -254,8 +259,7 @@ footer a,.plogos a{display:inline-flex;align-items:center;min-height:44px}
 .ind-tabs{scroll-snap-type:x mandatory}
 .ind-tabs button{scroll-snap-align:start}
 @media(max-width:900px){
-  .mode{margin-left:auto}
-  #menu{margin-left:0}
+  #menu{margin-left:auto}
   nav .sub,nav .sub.mega{display:none} /* phones: top-level links jump to their sections instead of long lists */
   nav>ul>li>a,.nav-btn{font-size:17px;color:var(--ink)}
   nav li.open>.sub.mega{display:grid}nav li.open>.sub:not(.mega){display:block} /* phones: Solutions opens in place on tap */
@@ -283,13 +287,13 @@ footer a,.plogos a{display:inline-flex;align-items:center;min-height:44px}
 .svc-body h1{font-size:clamp(32px,4vw,52px)}
 .svc-body .lead{font-size:clamp(16px,1.4vw,18px)}
 .svc-chip{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;margin-bottom:20px;border:1px solid var(--line2);border-radius:999px;background:var(--bg);font-weight:500;font-size:14px;color:var(--ink)}
-.svc-chip svg{width:30px;height:30px;padding:6px;border-radius:50%;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.svc-chip svg{width:30px;height:30px;padding:6px;border-radius:50%;background:color-mix(in srgb,var(--acc2) 16%,transparent);color:var(--acc2)}
 .svc-chip img{height:18px;width:auto;margin-left:10px}
 [data-mode=dark] .svc-chip img{filter:brightness(0) invert(1)}
 @media(max-width:860px){.svc-banner{display:block;min-height:0}.svc-bg{position:static;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;-webkit-mask-image:none;mask-image:none;margin-bottom:22px}.svc-body{width:100%}}
 
 .chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:15px;transition:border-color .2s,color .2s}
-.chips a:hover{border-color:var(--acc);color:var(--ink)}
+.chips a:hover{border-color:var(--acc2);color:var(--ink)}
 
 /* Solutions is a button: hover opens it on desktop, click/tap/keyboard everywhere */
 .nav-btn{gap:8px;background:none;border:0;font-family:inherit;cursor:pointer}
